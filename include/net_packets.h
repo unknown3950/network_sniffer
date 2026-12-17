@@ -28,7 +28,7 @@ struct _packet {
     
     std::vector<uint8_t> payload;
     
-    void print(std::ostream &out = std::cout, const int &protocol_sort = -1);
+    void print(std::ostream &out = std::cout, const int &protocol_sort = -1, int *n = nullptr);
 };
 
 

@@ -7,13 +7,13 @@
 
 
 
-void _packet::print(std::ostream &out, const int &protocol_sort){
+void _packet::print(std::ostream &out, const int &protocol_sort, int *n){
 	if (protocol_sort != -1) {
 		if (protocol != static_cast<uint8_t>(protocol_sort)) {
 			return;
 		}
 	}
-
+	out << *n;
 	out << '\n';
 	
 	out << "=================================================" << '\n';	
@@ -61,6 +61,11 @@ void _packet::print(std::ostream &out, const int &protocol_sort){
 			out << std::format("{}", (b >= 32 && b <= 126) ? b : '.');
 		}
 	}
+	
+	if (n) {
+		(*n)--;
+	}
+	
 }
 
 

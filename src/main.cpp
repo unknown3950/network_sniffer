@@ -128,12 +128,11 @@ int main(int argc, char* argv[]) {
         if (limit) {
         	if (maxPackets > 0) {
         		if (cap) { packet.print(cap_file, protocol_sort); }
-        		packet.print(std::cout, protocol_sort);
+        		packet.print(std::cout, protocol_sort, &maxPackets);
         	}
         	else {
         		return 1;
         	}
-        	maxPackets--;
         }
         else {
         	if (cap) { packet.print(cap_file, protocol_sort); }
