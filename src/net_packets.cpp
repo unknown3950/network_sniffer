@@ -13,7 +13,7 @@ void _packet::print(std::ostream &out, const int &protocol_sort, int *n){
 			return;
 		}
 	}
-	out << *n;
+
 	out << '\n';
 	
 	out << "=================================================" << '\n';	
@@ -58,7 +58,7 @@ void _packet::print(std::ostream &out, const int &protocol_sort, int *n){
 			
 		for (uint8_t b : payload)
 		{
-			out << std::format("{}", (b >= 32 && b <= 126) ? b : '.');
+			out << std::format("{}", (b >= 32 && b <= 126) ? static_cast<char>(b) : '.');
 		}
 	}
 	
